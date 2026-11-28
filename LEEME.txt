@@ -1,0 +1,7 @@
+DELIBES BATTLE ARENA V0.5 - paquete de despliegue
+1. Crear repositorio GitHub nuevo, delibes-battle-arena. Usar solo si tienes permiso para publicar los recursos graficos; GitHub Pages normalmente es publico.
+2. Subir TODOS los archivos descomprimidos, incluida la carpeta oculta .github. En la web de GitHub puedes crear .github/workflows/pages.yml manualmente si no se sube.
+3. Settings > Pages > Source: GitHub Actions.
+4. Actions > Compilar Delibes Battle Arena > Run workflow.
+5. Abrir la URL de Pages cuando termine correctamente.
+No requiere PowerShell, Go ni Git instalados localmente. GitHub Actions descarga y compila fiiight. La compilacion no se ha ejecutado en este entorno. Se conserva el selector original y sus personajes; Mortadelo y Filemon se agregan al inicio. No hay multijugador remoto ni cuentas todavia. Revisar licencias de todos los recursos antes de publicar.

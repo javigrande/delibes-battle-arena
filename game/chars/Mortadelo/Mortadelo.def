@@ -1,0 +1,14 @@
+[Info]
+name = "Mortadelo"
+displayname = "Mortadelo"
+author = "Delibes Battle Arena"
+mugenversion = 1.0
+localcoord = 320,240
+[Files]
+cmd = fighter.cmd
+cns = fighter.cns
+st = fighter.cns
+stcommon = common1.cns
+sprite = fighter.sff
+anim = fighter.air
+[Arcade]
