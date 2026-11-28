@@ -1,1 +1,59 @@
-
+name: Compilar Delibes Battle Arena
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: mathmati/fiiight
+          path: upstream
+          ref: main
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: upstream/engine/go.sum
+      - name: Integrar personajes
+        run: python3 prepare.py
+      - name: Compilar motor real
+        working-directory: upstream
+        run: bash build/wasm.sh
+      - name: Preparar portada
+        run: |
+          mkdir -p site/arena
+          cp -a upstream/web/. site/arena/
+          rm -rf site/arena/test
+          cp index.html site/
+          cp -a assets site/
+          touch site/.nojekyll
+          test -s site/arena/ikemen.wasm
+          unzip -tq site/arena/content.zip
+          unzip -l site/arena/content.zip | grep 'chars/Mortadelo/Mortadelo.def'
+          unzip -l site/arena/content.zip | grep 'chars/Filemon/Filemon.def'
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
