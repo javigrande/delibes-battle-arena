@@ -24,8 +24,8 @@ mid.pos = 0,-50
 shadowoffset = 0
 draw.offset = 0,0
 [Velocity]
-walk.fwd = 3.2
-walk.back = -2.6
+walk.fwd = 3.0
+walk.back = -2.5
 run.fwd = 5,0
 run.back = -4,-3
 jump.neu = 0,-8
@@ -43,36 +43,66 @@ yaccel = .44
 stand.friction = .85
 crouch.friction = .82
 
+
 [Statedef 200]
 type = S
 movetype = A
 physics = S
 anim = 200
 ctrl = 0
+poweradd = 35
 velset = 0,0
-poweradd = 70
-[State 200, Lunge]
-type = VelSet
-trigger1 = Time = 3
-x = 2
 [State 200, Hit]
 type = HitDef
 trigger1 = AnimElem = 3
 attr = S, NA
-damage = 45, 5
+damage = 35, 3
 guardflag = MA
 hitflag = MAF
-pausetime = 7,9
+pausetime = 5,7
 sparkno = 2
-sparkxy = -12,-60
+sparkxy = -12,-65
 hitsound = F5,0
 guardsound = F6,0
 ground.type = High
-ground.slidetime = 12
-ground.hittime = 14
-ground.velocity = -4
+ground.slidetime = 10
+ground.hittime = 18
+ground.velocity = -2,0
 air.velocity = -3,-4
+fall = 0
 [State 200, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 201]
+type = S
+movetype = A
+physics = S
+anim = 201
+ctrl = 0
+poweradd = 35
+velset = 0,0
+[State 201, Hit]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = S, NA
+damage = 30, 3
+guardflag = MA
+hitflag = MAF
+pausetime = 5,7
+sparkno = 2
+sparkxy = -12,-65
+hitsound = F5,0
+guardsound = F6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 18
+ground.velocity = -2,0
+air.velocity = -3,-4
+fall = 0
+[State 201, End]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
@@ -84,29 +114,26 @@ movetype = A
 physics = S
 anim = 210
 ctrl = 0
+poweradd = 35
 velset = 0,0
-poweradd = 70
-[State 210, Lunge]
-type = VelSet
-trigger1 = Time = 3
-x = 2
 [State 210, Hit]
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, NA
-damage = 65, 5
+damage = 65, 3
 guardflag = MA
 hitflag = MAF
-pausetime = 7,9
+pausetime = 5,7
 sparkno = 2
-sparkxy = -12,-60
+sparkxy = -12,-65
 hitsound = F5,0
 guardsound = F6,0
 ground.type = High
-ground.slidetime = 12
-ground.hittime = 14
-ground.velocity = -4
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,0
 air.velocity = -3,-4
+fall = 0
 [State 210, End]
 type = ChangeState
 trigger1 = AnimTime = 0
@@ -119,33 +146,250 @@ movetype = A
 physics = S
 anim = 220
 ctrl = 0
+poweradd = 35
 velset = 0,0
-poweradd = 70
-[State 220, Lunge]
-type = VelSet
-trigger1 = Time = 3
-x = 2
 [State 220, Hit]
 type = HitDef
 trigger1 = AnimElem = 4
 attr = S, NA
-damage = 85, 5
+damage = 55, 3
 guardflag = MA
 hitflag = MAF
-pausetime = 7,9
+pausetime = 5,7
 sparkno = 2
-sparkxy = -12,-60
+sparkxy = -12,-65
 hitsound = F5,0
 guardsound = F6,0
 ground.type = High
-ground.slidetime = 12
-ground.hittime = 14
-ground.velocity = -4
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,0
 air.velocity = -3,-4
+fall = 0
 [State 220, End]
 type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
+ctrl = 1
+
+[Statedef 230]
+type = S
+movetype = A
+physics = S
+anim = 230
+ctrl = 0
+poweradd = 35
+velset = 0,0
+[State 230, Hit]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = S, NA
+damage = 65, 3
+guardflag = HA
+hitflag = MAF
+pausetime = 5,7
+sparkno = 2
+sparkxy = -12,-65
+hitsound = F5,0
+guardsound = F6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,0
+air.velocity = -3,-4
+fall = 0
+[State 230, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef 240]
+type = C
+movetype = A
+physics = C
+anim = 240
+ctrl = 0
+poweradd = 35
+velset = 0,0
+[State 240, Hit]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = C, NA
+damage = 30, 3
+guardflag = MA
+hitflag = MAF
+pausetime = 5,7
+sparkno = 2
+sparkxy = -12,-45
+hitsound = F5,0
+guardsound = F6,0
+ground.type = Low
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,0
+air.velocity = -3,-4
+fall = 0
+[State 240, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+[Statedef 250]
+type = C
+movetype = A
+physics = C
+anim = 250
+ctrl = 0
+poweradd = 35
+velset = 0,0
+[State 250, Hit]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = C, NA
+damage = 50, 3
+guardflag = LA
+hitflag = MAF
+pausetime = 5,7
+sparkno = 2
+sparkxy = -12,-25
+hitsound = F5,0
+guardsound = F6,0
+ground.type = Low
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,-3
+air.velocity = -3,-4
+fall = 1
+[State 250, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+[Statedef 260]
+type = A
+movetype = A
+physics = A
+anim = 260
+ctrl = 0
+poweradd = 35
+[State 260, Air lock]
+type = VarSet
+trigger1 = Time = 0
+v = 20
+value = 1
+[State 260, Hit]
+type = HitDef
+trigger1 = AnimElem = 3
+attr = A, NA
+damage = 40, 3
+guardflag = HA
+hitflag = MAF
+pausetime = 5,7
+sparkno = 2
+sparkxy = -12,-65
+hitsound = F5,0
+guardsound = F6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,0
+air.velocity = -3,-4
+fall = 0
+[State 260, Land]
+type = ChangeState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 52
+[State 260, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 50
+ctrl = 1
+
+[Statedef 270]
+type = A
+movetype = A
+physics = A
+anim = 270
+ctrl = 0
+poweradd = 35
+[State 270, Air lock]
+type = VarSet
+trigger1 = Time = 0
+v = 20
+value = 1
+[State 270, Hit]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, NA
+damage = 55, 3
+guardflag = HA
+hitflag = MAF
+pausetime = 5,7
+sparkno = 2
+sparkxy = -12,-65
+hitsound = F5,0
+guardsound = F6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,0
+air.velocity = -3,-4
+fall = 0
+[State 270, Land]
+type = ChangeState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 52
+[State 270, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 50
+ctrl = 1
+
+[Statedef 280]
+type = A
+movetype = A
+physics = A
+anim = 280
+ctrl = 0
+poweradd = 35
+[State 280, Air lock]
+type = VarSet
+trigger1 = Time = 0
+v = 20
+value = 1
+[State 280, Descend]
+type = VelSet
+trigger1 = Time = 0
+y = 3.5
+[State 280, Hit]
+type = HitDef
+trigger1 = AnimElem = 4
+attr = A, NA
+damage = 60, 3
+guardflag = HA
+hitflag = MAF
+pausetime = 5,7
+sparkno = 2
+sparkxy = -12,-65
+hitsound = F5,0
+guardsound = F6,0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 15
+ground.velocity = -4,-3
+air.velocity = -3,-4
+fall = 1
+[State 280, Land]
+type = ChangeState
+trigger1 = Pos Y >= 0 && Vel Y > 0
+value = 52
+[State 280, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 50
 ctrl = 1
 
 [Statedef 300]
@@ -182,3 +426,11 @@ type = ChangeState
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+
+[Statedef -2]
+[State -2, Reset air attack]
+type = VarSet
+trigger1 = StateType != A
+v = 20
+value = 0
+ignorehitpause = 1
