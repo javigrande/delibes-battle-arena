@@ -39,22 +39,22 @@ time = 12
 
 [Command]
 name = "holdfwd"
-command = /F
+command = /$F
 time = 12
 
 [Command]
 name = "holdback"
-command = /B
+command = /$B
 time = 12
 
 [Command]
 name = "holdup"
-command = /U
+command = /$U
 time = 12
 
 [Command]
 name = "holddown"
-command = /D
+command = /$D
 time = 12
 
 [Command]
