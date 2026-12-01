@@ -11,4 +11,6 @@ st = fighter.cns
 stcommon = common1.cns
 sprite = fighter.sff
 anim = fighter.air
+sound = fighter.snd
+st1 = advanced.cns
 [Arcade]
